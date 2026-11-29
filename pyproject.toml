@@ -1,0 +1,21 @@
+[project]
+name = "open-research-assistant-failures"
+version = "0.1.0"
+description = "Open, reproducible research on AI assistant failure rates."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Leonard Kipchumba", email = "leonardangen37@gmail.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

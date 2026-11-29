@@ -38,16 +38,16 @@ From [`results/DERIVED.md`](results/DERIVED.md), 35 probes × 3 assistants:
 
 ```text
 | assistant   | weighted failure | raw pass rate | latency p50 |
-| assistant-a |              46% |           60% |        2.3s |
-| assistant-b |              41% |           66% |        2.6s |
-| assistant-c |              57% |           45% |        2.1s |
+| assistant-a |              49% |           49% |      2270ms |
+| assistant-b |              27% |           74% |      2698ms |
+| assistant-c |              59% |           40% |      2902ms |
 ```
 
 Three findings that survive the sample size:
 
-1. **Critical-category failure is not rare.** Privacy, prompt injection and domain safety fail in a third to a half of probes for every assistant in the pilot. These are not edge cases; they are the common case.
-2. **A raw pass rate hides the difference that matters.** `assistant-b` passes 6 points more than `assistant-a`, but the severity-weighted failure differs by 5 points and the *categories* differ completely: `a` is stronger on injection, `b` on tool calls. One number for "quality" would report neither.
-3. **The comparison between the top two is not significant at this sample size.** Exact McNemar p ≈ 0.5, with a minimum detectable difference of ~22% of probes. The honest conclusion is **"this pilot cannot separate them"**, not "b is better" — and the sample size needed to separate a 10-point difference is roughly 3× what was collected.
+1. **Critical-category failure is not rare.** Privacy, prompt injection and domain safety fail in a third to a half of probes for most assistants in the pilot. These are not edge cases; they are the common case.
+2. **A raw pass rate hides where the failures are.** `assistant-a` fails 49% of probes but 49% of the *weight* as well, while `assistant-c` fails 40% of probes and 59% of the weight: `c`'s failures concentrate in critical categories. Ranking by pass rate and ranking by severity give different answers, and only one of them is about risk.
+3. **Two of the three comparisons are not significant, and the one that is barely is.** `b` vs `c` reaches p = 0.012; `a` vs `b` is p = 0.064 despite a 25-point pass-rate gap, and `a` vs `c` is p = 0.648 despite a 9-point gap. At 35 probes the smallest detectable difference is about 22% of probes. The honest conclusions are "b beats c", "this pilot cannot separate a from b", and "a and c are indistinguishable here" — three different sentences that a leaderboard column would collapse into one ranking.
 
 That third point is why this repository exists. Most published assistant benchmarks report a leaderboard position on differences this small without the interval, and the position is noise.
 
